@@ -1,0 +1,23 @@
+{
+  "name": "app",
+  "version": "1.0.0",
+  "description": "TaskFlow is a small task management web application. It has a REST API built with **Node.js + Express** and a dashboard written in plain **HTML, CSS and JavaScript** (no frameworks). Tasks are stored in a JSON file.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/almayomekonen/task-flow.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/almayomekonen/task-flow/issues"
+  },
+  "homepage": "https://github.com/almayomekonen/task-flow#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

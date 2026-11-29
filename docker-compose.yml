@@ -1,0 +1,42 @@
+
+services:
+  task-flow-backend:
+    build: ./backend
+    image: task-flow-backend:v1
+    container_name: task-flow-backend
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+    networks:
+      - app-network  
+
+
+  nginx:
+    image: nginx:alpine
+    container_name: nginx-gateway
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+    networks:
+      - app-network
+    restart: unless-stopped    
+
+  task-flow-frontend:
+    build: ./frontend
+    image: task-flow-frontend:v1
+    container_name: task-flow-frontend
+    ports:
+      - "8080:8080"
+    depends_on:
+      - task-flow-backend
+    networks:
+      - app-network  
+
+
+
+networks:
+  app-network:
+    driver: bridge  
