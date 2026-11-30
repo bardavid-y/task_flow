@@ -1,4 +1,4 @@
-apiVersion: apps/v1
+piVersion: apps/v1
 kind: Deployment
 metadata:
   name: task-flow
@@ -12,7 +12,7 @@ spec:
   template:
     metadata:
       labels:
-        app: task-flow  
+        app: task-flow
     spec:
       containers:
         - name: backend
@@ -22,15 +22,51 @@ spec:
             - containerPort: 3000
           env:
             - name: PORT
-              value: "3000" 
+              value: "3000"
+          volumeMounts:
+            - name: data
+              mountPath: /app/data
         - name: frontend
           image: frontend:1.0
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 80
-          env:
-            - name: PORT
-              value: "80" 
       volumes:
         - name: data
-          emptyDir: {}      
+          emptyDir: {}
+# apiVersion: apps/v1
+# kind: Deployment
+# metadata:
+#   name: task-flow
+#   labels:
+#     app: task-flow
+# spec:
+#   replicas: 1
+#   selector:
+#     matchLabels:
+#       app: task-flow
+#   template:
+#     metadata:
+#       labels:
+#         app: task-flow  
+#     spec:
+#       containers:
+#         - name: backend
+#           image: backend:1.0
+#           imagePullPolicy: IfNotPresent
+#           ports:
+#             - containerPort: 3000
+#           env:
+#             - name: PORT
+#               value: "3000" 
+#         - name: frontend
+#           image: frontend:1.0
+#           imagePullPolicy: IfNotPresent
+#           ports:
+#             - containerPort: 80
+#           env:
+#             - name: PORT
+#               value: "80" 
+#       volumes:
+#         - name: data
+#           emptyDir: {}      
